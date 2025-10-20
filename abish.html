@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bienvenido — Mi ojitos de universo</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:#000;color:#fff;overflow:hidden}
+    .heart{position:fixed;top:-10vh;font-size:24px;pointer-events:none;opacity:0.95;z-index:0}
+    .app{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;height:100vh;padding:20px}
+    .card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(4px);padding:28px;border-radius:12px;min-width:320px;max-width:420px;text-align:center}
+    h1{font-size:28px;margin-bottom:12px;letter-spacing:0.6px}
+    .subtitle{font-size:14px;color:#ddd;margin-bottom:18px}
+    label{display:block;text-align:left;margin:8px 0 6px;font-size:13px}
+    input[type=text],input[type=password]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.02);color:#fff}
+    .btn{margin-top:14px;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,#ff7aa2,#ff5fa2);color:#111;font-weight:700;cursor:pointer}
+    .error{color:#ff9aa2;margin-top:10px;font-size:13px}
+    .letters-view,.video-view{display:none;flex-direction:column;align-items:center;gap:18px;padding:30px;width:100%;height:100vh;overflow:auto}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;width:100%;max-width:980px;margin-top:18px}
+    .love-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);padding:18px;border-radius:12px;min-height:140px}
+    .love-card p{line-height:1.5;color:#f7e5ef}
+    .footer{margin-top:20px}
+    .next-btn{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;font-weight:700;cursor:pointer}
+    .fade-in{animation:fadeIn .45s ease both}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @media (max-width:420px){h1{font-size:22px}.card{padding:18px}}
+    iframe{border:none;border-radius:12px;max-width:90vw;width:560px;height:315px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="loginView" class="card fade-in">
+      <h1 style="font-size:30px">B I E N V E N I D O<br><span style="font-size:22px">mi ojitos de universo</span></h1>
+      <p class="subtitle">Por favor inicia sesión con tu usuario y contraseña.</p>
+      <form id="loginForm" autocomplete="off">
+        <label for="user">Usuario</label>
+        <input id="user" type="text" placeholder="Usuario" required />
+        <label for="pass">Contraseña</label>
+        <input id="pass" type="password" placeholder="Contraseña" required />
+        <button class="btn" type="submit">Entrar</button>
+        <div id="err" class="error" style="display:none"></div>
+      </form>
+    </div>
+
+    <div id="lettersView" class="letters-view">
+      <div style="text-align:center;margin-top:18px">
+        <h1 style="font-size:34px">Cartas para ti</h1>
+        <p class="subtitle">Tres pequeños mensajes llenos de cariño ✨</p>
+      </div>
+      <div class="cards">
+        <div class="love-card fade-in">
+          <h3>Mi sol</h3>
+          <p>Desde que llegaste, cada día tiene un brillo distinto. Gracias por regalarme risas, calma y ese abrazo que lo arregla todo. Te quiero siempre.</p>
+        </div>
+        <div class="love-card fade-in">
+          <h3>Corazón mío</h3>
+          <p>Cuando pienso en ti, el mundo se vuelve pequeño y dulce. Pase lo que pase, quiero caminar a tu lado y sostener tu mano en las tormentas y en la calma.</p>
+        </div>
+        <div class="love-card fade-in">
+          <h3>Mi abrazo</h3>
+          <p>Eres la canción que no me canso de tararear. Gracias por ser mi cómplice, mi ternura y mi lugar favorito. Te llevo siempre conmigo.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <button class="next-btn" id="nextBtn">Siguiente</button>
+      </div>
+    </div>
+
+    <div id="videoView" class="video-view">
+      <h1>Esta canción y muchas más son para ti ❤️</h1>
+      <iframe src="https://www.youtube.com/embed/t_7M1q6rFT4?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div id="heartsContainer"></div>
+
+  <script>
+    const GOOD_USER = 'abish123';
+    const GOOD_PASS = '1234';
+    const loginForm = document.getElementById('loginForm');
+    const errDiv = document.getElementById('err');
+    const loginView = document.getElementById('loginView');
+    const lettersView = document.getElementById('lettersView');
+    const videoView = document.getElementById('videoView');
+
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
+      if (u === GOOD_USER && p === GOOD_PASS) {
+        errDiv.style.display = 'none';
+        loginView.style.display = 'none';
+        lettersView.style.display = 'flex';
+      } else {
+        errDiv.style.display = 'block';
+        errDiv.textContent = 'Usuario o contraseña incorrectos. Intenta de nuevo.';
+      }
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      lettersView.style.display = 'none';
+      videoView.style.display = 'flex';
+    });
+
+    const container = document.getElementById('heartsContainer');
+    const heartEmoji = '❤️';
+    function createHeart(){
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = heartEmoji;
+      const size = Math.random()*22 + 14;
+      el.style.fontSize = size + 'px';
+      el.style.left = Math.random()*100 + 'vw';
+      const duration = Math.random()*6 + 6;
+      const delay = Math.random()*2;
+      const rotate = (Math.random()*60)-30;
+      el.animate([
+        { transform: `translateY(-20vh) rotate(${rotate}deg)`, opacity:0 },
+        { transform: `translateY(110vh) rotate(${rotate+80}deg)`, opacity:1 }
+      ],{ duration: duration*1000, easing: 'linear', delay: delay*1000 });
+      container.appendChild(el);
+      setTimeout(()=> el.remove(), (duration+delay)*1000 + 400);
+    }
+
+    let heartInterval;
+    function adjustDensity(){
+      clearInterval(heartInterval);
+      const vw = Math.max(document.documentElement.clientWidth || 0);
+      let delay = 420;
+      if(vw < 480) delay = 700;
+      if(vw < 360) delay = 900;
+      heartInterval = setInterval(createHeart, delay);
+    }
+    window.addEventListener('resize', adjustDensity);
+    adjustDensity();
+  </script>
+</body>
+</html>
